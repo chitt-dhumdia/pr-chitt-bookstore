@@ -1,0 +1,33 @@
+{
+  "blogs": [
+    {
+      "title": "Delectus nulla quas",
+      "description": "Necessitatibus qui s",
+      "category": "Design",
+      "author": "Quia illo non offici",
+      "image": "https://www.lloydlawcollege.edu.in/images/LAW/blog/it-act-2000-ecommerce-legal-framework.webp",
+      "date": "1991-08-16",
+      "id": "wtik2W8AhRk"
+    },
+    {
+      "title": "Ducimus sint aperia",
+      "description": "Voluptas deserunt ei",
+      "category": "Design",
+      "author": "Vel hic ut commodi q",
+      "image": "https://airacle.in/_astro/it-act-2000.BRXCEdc0_1GQ4s8.webp",
+      "date": "2016-09-06",
+      "id": "LDdAILX9C2w"
+    },
+    {
+      "title": "Nihil aliquam ipsum ",
+      "description": "Ullam reprehenderit ",
+      "category": "Technology",
+      "author": "Eum animi et sint n",
+      "image": "https://indtoday.com/wp-content/uploads/2025/09/cuber-crime-on-social-medui.jpg",
+      "date": "2021-08-21",
+      "id": "RXV4RFgPago"
+    }
+  ],
+  "users": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

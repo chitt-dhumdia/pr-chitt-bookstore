@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root{
+
+  --bg:#0a0a0f;
+
+  --nav-bg:rgba(10,10,15,0.75);
+
+  --accent:#e8ff47;
+  --accent2:#ff6b6b;
+
+  --text:#f0f0f0;
+  --muted:#888;
+
+  --border:rgba(255,255,255,0.08);
+
+  --glass:rgba(255,255,255,0.04);
+
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  overflow-x:hidden;
+}
+
+/* ========================================
+   FORM PAGE
+======================================== */
+
+.form-page{
+
+  min-height:100vh;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  padding:40px 15px;
+
+  background:var(--bg);
+
+  font-family:'DM Sans',sans-serif;
+
+}
+
+/* ========================================
+   FORM BOX
+======================================== */
+
+.blog-form-box{
+
+  width:100%;
+
+  max-width:850px;
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(14px);
+
+  -webkit-backdrop-filter:blur(14px);
+
+  border-radius:24px;
+
+  padding:40px;
+
+  box-shadow:
+  0 0 30px rgba(232,255,71,0.08),
+  0 0 60px rgba(255,107,107,0.05);
+
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+.form-title{
+
+  font-size:3rem;
+
+  font-weight:800;
+
+  margin-bottom:40px;
+
+  text-align:center;
+
+  color:var(--accent);
+
+  font-family:'Syne',sans-serif;
+
+}
+
+/* ========================================
+   FORM GROUP
+======================================== */
+
+.form-group-custom{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+}
+
+/* ========================================
+   LABEL
+======================================== */
+
+.form-label{
+
+  color:var(--text);
+
+  font-size:1.1rem;
+
+  font-weight:600;
+
+  margin-bottom:0;
+
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+.form-control,
+.form-select{
+
+  width:100% !important;
+
+  display:block !important;
+
+  background:rgba(255,255,255,0.05) !important;
+
+  border:1px solid var(--border) !important;
+
+  color:var(--text) !important;
+
+  padding:16px !important;
+
+  border-radius:16px !important;
+
+  outline:none !important;
+
+  box-shadow:none !important;
+
+  font-family:'DM Sans',sans-serif;
+
+  font-size:1rem;
+
+}
+
+/* ========================================
+   PLACEHOLDER
+======================================== */
+
+.form-control::placeholder{
+
+  color:var(--muted) !important;
+
+}
+
+/* ========================================
+   FOCUS
+======================================== */
+
+.form-control:focus,
+.form-select:focus{
+
+  background:rgba(255,255,255,0.07) !important;
+
+  color:var(--text) !important;
+
+  border-color:var(--accent) !important;
+
+  box-shadow:
+  0 0 0 4px rgba(232,255,71,0.08),
+  0 0 20px rgba(232,255,71,0.15) !important;
+
+}
+
+/* ========================================
+   TEXTAREA
+======================================== */
+
+textarea{
+
+  resize:none;
+
+  min-height:180px;
+
+}
+
+/* ========================================
+   SELECT OPTION
+======================================== */
+
+.form-select option{
+
+  background:#111;
+
+  color:white;
+
+}
+
+/* ========================================
+   DATE INPUT
+======================================== */
+
+input[type="date"]{
+
+  color-scheme:dark;
+
+}
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.btn-custom{
+
+  width:100%;
+
+  padding:16px;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  color:#000;
+
+  font-weight:700;
+
+  font-size:1.1rem;
+
+  transition:0.35s;
+
+  margin-top:10px;
+
+}
+
+.btn-custom:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 10px 30px rgba(232,255,71,0.2);
+
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media(max-width:768px){
+
+  .blog-form-box{
+
+    padding:25px;
+
+  }
+
+  .form-title{
+
+    font-size:2rem;
+
+  }
+
+  .form-control,
+  .form-select{
+
+    padding:14px !important;
+
+  }
+
+}
+
+.img-fluid{
+  max-width:100%;
+  height:auto;
+}

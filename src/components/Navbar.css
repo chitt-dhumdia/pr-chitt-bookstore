@@ -1,0 +1,714 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* =========================================
+   ROOT
+========================================= */
+
+:root{
+
+  --bg:#0a0a0f;
+
+  --nav-bg:rgba(10,10,15,0.75);
+
+  --accent:#e8ff47;
+  --accent2:#ff6b6b;
+
+  --text:#f0f0f0;
+  --muted:#888;
+
+  --border:rgba(255,255,255,0.08);
+
+  --glass:rgba(255,255,255,0.04);
+
+}
+
+/* =========================================
+   HTML BODY ROOT FIX
+========================================= */
+
+html,
+body,
+#root{
+
+  margin:0;
+
+  padding:0;
+
+  width:100%;
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+
+  background:transparent;
+
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body{
+
+  font-family:'DM Sans',sans-serif;
+
+  color:var(--text);
+
+  position:relative;
+
+  overflow-x:hidden;
+
+  padding-top:72px;
+
+}
+
+/* =========================================
+   NOISE OVERLAY
+========================================= */
+
+body::before{
+
+  content:'';
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:0;
+
+  opacity:.4;
+
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+
+}
+
+/* =========================================
+   GLOW
+========================================= */
+
+.glow{
+
+  position:fixed;
+
+  top:-200px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:800px;
+  height:500px;
+
+  pointer-events:none;
+
+  z-index:0;
+
+  background:
+  radial-gradient(
+    ellipse,
+    rgba(232,255,71,0.06) 0%,
+    transparent 70%
+  );
+
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar{
+
+  position:fixed;
+
+  top:0;
+  left:0;
+  right:0;
+
+  z-index:1000;
+
+  height:72px;
+
+  padding:0 2.5rem;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  background:var(--nav-bg);
+
+  backdrop-filter:blur(20px) saturate(180%);
+
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+
+  border-bottom:1px solid var(--border);
+
+  transform:translateY(-100%);
+
+  animation:
+  slideDown .8s cubic-bezier(0.16,1,0.3,1) .2s forwards;
+
+  transition:
+  background .4s ease,
+  box-shadow .4s ease;
+
+}
+
+/* =========================================
+   NAVBAR BOTTOM LINE
+========================================= */
+
+.navbar::after{
+
+  content:'';
+
+  position:absolute;
+
+  bottom:-1px;
+
+  left:50%;
+  right:50%;
+
+  height:2px;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--accent2),
+    transparent
+  );
+
+  transition:
+  left .6s ease,
+  right .6s ease;
+
+}
+
+.navbar:hover::after{
+
+  left:0;
+  right:0;
+
+}
+
+/* =========================================
+   SCROLLED NAVBAR
+========================================= */
+
+.navbar.scrolled{
+
+  background:
+  rgba(10,10,15,0.95);
+
+  box-shadow:
+  0 8px 40px rgba(0,0,0,.4);
+
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo{
+
+  font-family:'Syne',sans-serif;
+
+  font-size:1.5rem;
+
+  font-weight:800;
+
+  letter-spacing:-0.03em;
+
+  color:var(--text);
+
+  text-decoration:none;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:.4rem;
+
+  opacity:0;
+
+  animation:
+  fadeUp .6s ease .5s forwards;
+
+}
+
+.logo-dot{
+
+  width:8px;
+  height:8px;
+
+  border-radius:50%;
+
+  background:var(--accent);
+
+  animation:
+  pulse 2s ease-in-out infinite;
+
+}
+
+/* =========================================
+   NAV LINKS
+========================================= */
+
+.nav-links{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:.25rem;
+
+  list-style:none;
+
+}
+
+.nav-links li{
+
+  opacity:0;
+
+  animation:
+  fadeUp .5s ease forwards;
+
+}
+
+.nav-links li:nth-child(1){
+  animation-delay:.6s;
+}
+
+.nav-links li:nth-child(2){
+  animation-delay:.7s;
+}
+
+.nav-links li:nth-child(3){
+  animation-delay:.8s;
+}
+
+.nav-links li:nth-child(4){
+  animation-delay:.9s;
+}
+
+/* =========================================
+   NAV LINK
+========================================= */
+
+.nav-links a{
+
+  position:relative;
+
+  display:block;
+
+  padding:.5rem 1rem;
+
+  border-radius:8px;
+
+  text-decoration:none;
+
+  color:var(--muted);
+
+  font-size:.875rem;
+
+  font-weight:500;
+
+  letter-spacing:.01em;
+
+  transition:
+  color .25s ease;
+
+}
+
+/* =========================================
+   GLASS HOVER
+========================================= */
+
+.nav-links a::before{
+
+  content:'';
+
+  position:absolute;
+
+  inset:0;
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  border-radius:8px;
+
+  transform:scale(.8);
+
+  opacity:0;
+
+  transition:
+  transform .3s cubic-bezier(.34,1.56,.64,1),
+  opacity .3s ease;
+
+}
+
+/* =========================================
+   UNDERLINE
+========================================= */
+
+.nav-links a::after{
+
+  content:'';
+
+  position:absolute;
+
+  left:50%;
+
+  bottom:4px;
+
+  width:0;
+
+  height:2px;
+
+  border-radius:20px;
+
+  background:var(--accent);
+
+  transform:translateX(-50%);
+
+  transition:
+  width .35s ease;
+
+}
+
+/* =========================================
+   HOVER ACTIVE
+========================================= */
+
+.nav-links a:hover,
+.nav-links a.active{
+
+  color:var(--text);
+
+}
+
+.nav-links a:hover::before{
+
+  transform:scale(1);
+
+  opacity:1;
+
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+
+  width:70%;
+
+}
+
+/* =========================================
+   CTA BUTTON
+========================================= */
+
+.nav-cta{
+
+  opacity:0;
+
+  animation:
+  fadeUp .5s ease 1s forwards;
+
+}
+
+.btn-cta{
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:inline-block;
+
+  padding:.55rem 1.3rem;
+
+  border:none;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  text-decoration:none;
+
+  background:var(--accent);
+
+  color:var(--bg);
+
+  font-size:.875rem;
+
+  font-weight:500;
+
+  transition:
+  transform .2s ease,
+  box-shadow .2s ease;
+
+}
+
+.btn-cta:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 8px 25px rgba(232,255,71,.35);
+
+}
+
+/* =========================================
+   HAMBURGER
+========================================= */
+
+.hamburger{
+
+  display:none;
+
+  flex-direction:column;
+
+  gap:5px;
+
+  padding:8px;
+
+  cursor:pointer;
+
+  border-radius:8px;
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  transition:
+  background .3s ease;
+
+}
+
+.hamburger:hover{
+
+  background:
+  rgba(255,255,255,.08);
+
+}
+
+.hamburger span{
+
+  width:22px;
+  height:2px;
+
+  border-radius:2px;
+
+  background:var(--text);
+
+  transition:
+  transform .4s cubic-bezier(.34,1.56,.64,1),
+  opacity .3s ease;
+
+}
+
+.hamburger.open span:nth-child(1){
+
+  transform:
+  translateY(7px)
+  rotate(45deg);
+
+}
+
+.hamburger.open span:nth-child(2){
+
+  opacity:0;
+
+  transform:scaleX(0);
+
+}
+
+.hamburger.open span:nth-child(3){
+
+  transform:
+  translateY(-7px)
+  rotate(-45deg);
+
+}
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.mobile-menu{
+
+  display:none;
+
+  position:fixed;
+
+  top:72px;
+  left:0;
+  right:0;
+
+  z-index:999;
+
+  padding:1.5rem 2.5rem 2rem;
+
+  flex-direction:column;
+
+  gap:.5rem;
+
+  background:
+  rgba(10,10,15,0.98);
+
+  backdrop-filter:blur(20px);
+
+  border-bottom:1px solid var(--border);
+
+  transform:translateY(-20px);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:
+  transform .4s cubic-bezier(.34,1.56,.64,1),
+  opacity .3s ease;
+
+}
+
+.mobile-menu.open{
+
+  transform:translateY(0);
+
+  opacity:1;
+
+  pointer-events:all;
+
+}
+
+.mobile-menu a{
+
+  padding:.75rem 0;
+
+  text-decoration:none;
+
+  color:var(--muted);
+
+  font-size:1rem;
+
+  border-bottom:1px solid var(--border);
+
+  transition:
+  color .2s ease,
+  padding-left .3s ease;
+
+}
+
+.mobile-menu a:hover{
+
+  color:var(--text);
+
+  padding-left:.5rem;
+
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes slideDown{
+
+  to{
+
+    transform:translateY(0);
+
+  }
+
+}
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+@keyframes pulse{
+
+  0%,
+  100%{
+
+    transform:scale(1);
+
+    box-shadow:
+    0 0 0 0 rgba(232,255,71,.5);
+
+  }
+
+  50%{
+
+    transform:scale(1.3);
+
+    box-shadow:
+    0 0 0 6px rgba(232,255,71,0);
+
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:768px){
+
+  .nav-links,
+  .nav-cta{
+
+    display:none;
+
+  }
+
+  .hamburger{
+
+    display:flex;
+
+  }
+
+  .mobile-menu{
+
+    display:flex;
+
+  }
+
+  .navbar{
+
+    padding:0 1.5rem;
+
+  }
+
+}
